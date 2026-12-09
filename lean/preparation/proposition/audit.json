@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The parameters q = 1 and q = −1 are admitted and use the separate infinite-bound case of (1.15).",
+      "clause": "parameter",
+      "conclusion": "The same q governs the loop weight, the quantum integers, and the size bound throughout the proposition.",
+      "definitions": "The parameter lies in the field of complex numbers and gives loop weight negative q minus its inverse.",
+      "dependencies": "The complex field and its inverse suffice to express (1.13), with the nonzero guard coming before use of q.",
+      "hypotheses": "The explicit premise q ≠ 0 is the meaning of the paper’s multiplicative group of nonzero complex numbers.",
+      "nonvacuity": "For example, q = 2 is a nonzero admissible parameter with an infinite bound for the box sizes.",
+      "quantifiers": "The universal complex parameter in Lean corresponds to the paper’s nonzero complex parameter in §1.A.",
+      "scope_and_credit": "Equation (1.13) is due to the paper’s setup and fixes the sign convention used by the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper’s exceptional zero-strand list (0) is represented by the empty list with sum zero and no boundary indices.",
+      "clause": "multiindex",
+      "conclusion": "The sum sets the ambient strand count. The generation assertion has no additional bound on the sum.",
+      "definitions": "The positive list encodes the ordered projector-box sizes and its sum is the total strand count n in (1.28).",
+      "dependencies": "List membership supplies the per-box conditions and the ordered prefix sums used in (1.29) and (1.38).",
+      "hypotheses": "Positivity and strict inequality with the bound apply to each entry, which is equivalent to the strict maximum bound on a nonempty list.",
+      "nonvacuity": "The positive lists include (2, 2, 2) at bound six, where each entry passes and the total equals the bound.",
+      "quantifiers": "For each q the proposition ranges over all finite natural-number lists and restricts every entry separately.",
+      "scope_and_credit": "Equations (1.26)–(1.29) give the multiindices and Conjecture 1.2 uses the individual-box bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For nonzero q, finite order of q squared is equivalent to q being a root of unity. The q = ±1 branch is handled first.",
+      "clause": "projector-size-bound",
+      "conclusion": "The strict comparison admits precisely positive sizes below the paper’s bound of (1.15).",
+      "definitions": "Lean’s extended naturals represent infinity by top and the finite case by the multiplicative order of q squared.",
+      "dependencies": "The definition uses the complex multiplicative order and the finite-number coercion into extended naturals.",
+      "hypotheses": "The bound is infinite for q = ±1 and for infinite order of q squared. The orderOf convention encodes the latter by zero.",
+      "nonvacuity": "At q = exp(πi/6) the squared parameter has multiplicative order six and a size-two box satisfies the strict comparison.",
+      "quantifiers": "For each nonzero complex parameter the order-based bound is tested against each box in the list.",
+      "scope_and_credit": "The bound is the paper’s barred p of (1.15), with Conjecture 1.2 applying that bound to the maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With zero or one strand there are no generator indices and the unital free complex algebra on no generators is scalar.",
+      "clause": "temperley-lieb-presentation",
+      "conclusion": "The quotient gives the abstract presentation identified with the diagram algebra in §1.A and fixes its one-based generators.",
+      "definitions": "The quotient of the free complex algebra imposes the square, adjacent triple-product, and distant commutation relations.",
+      "dependencies": "RingQuot imposes the equations on FreeAlgebra, and the valid one-based index is converted by subtracting one.",
+      "hypotheses": "The relation on the zero-based finite indices checks adjacency in both directions and distance greater than one for commutation.",
+      "nonvacuity": "In the six-strand case there are five valid indices, including boundary indices two and four for three size-two boxes.",
+      "quantifiers": "At every natural strand count the relations run over generator indices from one through n minus one.",
+      "scope_and_credit": "The diagram-to-presentation identification comes from the paragraph introducing (1.6)–(1.8) in §1.A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At q = 1 the sum is k and at q = −1 it is k times (−1) to the power k minus one for k ≥ 1.",
+      "clause": "quantum-integers",
+      "conclusion": "The sum gives the quantum integer coefficients with the convention that an empty sum at k = 0 equals zero.",
+      "definitions": "The powers use integer exponents k minus one minus twice the summation index and are evaluated in the complex field.",
+      "dependencies": "The finite sum and complex integer powers give a Laurent expression and supply the continuation at q = ±1.",
+      "hypotheses": "The nonzero q premise allows Laurent powers. Where q differs from ±1 the sum telescopes to (1.14).",
+      "nonvacuity": "The value at k = 1 is one, and all positive quantum integers strictly below the finite bound are nonzero.",
+      "quantifiers": "The frozen Laurent formula ranges over natural k, covering every numerator and denominator of the projector recursion.",
+      "scope_and_credit": "The quantum integer is taken from (1.14). Only the natural index range used by the projectors enters this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean’s size-zero projector is the unit. The step at zero has zero numerator and gives the stated size-one base.",
+      "clause": "embedded-projector",
+      "conclusion": "The plus sign, the ratio of consecutive quantum integers, and the two copies of the preceding projector agree with (1.23).",
+      "definitions": "The recursive output lies in the algebra with loop weight negative q minus its inverse and uses the generator at a+k.",
+      "dependencies": "The defined quantum integers, the one-based embedded generator, and the algebra multiplication implement §1.B.",
+      "hypotheses": "For the step to size k+1 within the box, admissibility ensures that the positive quantum integer denominator is nonzero.",
+      "nonvacuity": "At offset zero a size-two admissible box gives the unit plus the first generator scaled by the inverse of the second quantum integer.",
+      "quantifiers": "Within each admissible box the recursion runs to its prescribed size, with the embedding offset held fixed.",
+      "scope_and_credit": "The recursion is credited to the projector construction reproduced by Flores and Peltola in §1.B and (1.23).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty index range gives the ambient unit by the empty product, which represents the single empty diagram at zero strands.",
+      "clause": "composite-projector",
+      "conclusion": "The product of consecutively embedded projectors expresses the juxtaposition in (1.29) in the presented algebra.",
+      "definitions": "The zero-based list index i uses the prefix sum of lengths before that index as the embedded projector’s offset.",
+      "dependencies": "The product uses the projector recursion, the ordered list and the ambient algebra on the sum of its entries.",
+      "hypotheses": "Valid list indices ensure each selected size is a listed positive size satisfying the strict per-box bound.",
+      "nonvacuity": "For (2, 2, 2) the offsets are zero, two and four, so each size-two projector occupies its intended two strands.",
+      "quantifiers": "For every finite list the product ranges over all its boxes exactly once in list order.",
+      "scope_and_credit": "The composite projector is the construction in (1.29), with its idempotence inherited from the disjoint embedded projectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In a zero- or one-box list there are no projected boundaries. Multiplication by the corner unit recovers the correct scalar term.",
+      "clause": "corner-generation",
+      "conclusion": "The target asserts generation through universal membership of all sandwiches in the ambient unital complex subalgebra generated by the specified set.",
+      "definitions": "The corner consists of the sandwiches PTP. Its generators are P and the projected one-based generators at the indicated prefix sums.",
+      "dependencies": "Corner polynomials use scalar multiples of P. Compressing ambient polynomials by P sends the ambient unit to P and fixes the positive-degree generator words.",
+      "hypotheses": "The assumptions ensure the projectors exist. A positive list and an interior box boundary place the prefix sum between one and n−1.",
+      "nonvacuity": "At the counterexample parameter, the pinned declaration exhibits a corner element outside the ambient subalgebra generated by P and the two boundary sandwiches.",
+      "quantifiers": "After the parameter and list premises, Lean quantifies over every ambient element T and every boundary index is prescribed by 1 ≤ i < d.",
+      "scope_and_credit": "Flores and Peltola posed Conjecture 1.2 with minimal generation. The frozen claim isolates generation of (1.38), whose failure suffices for the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "df54be9d58a49688884454da11f998c5177f115024474936fe0d35b01a7413c6",
+  "repository": "lean4human/L4H-20261209-180048-1C23-FloresPeltolaJonesWenzlGeneration",
+  "reviewer_operation": "site-review-tOxclxPWKF5a58pnnOfyL_nklOf5D7KdnNJEGU590uw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement and assumptions specify the positive generation obligation from Conjecture 1.2. The clauses cover the nonzero parameter, ordered sizes, strict individual bound, ambient presentation, quantum integers, embedded and composite projectors, and every corner element and boundary generator. For an idempotent P, compressing by P gives the corner scalar term and fixes all positive-degree words in the listed generators. Thus the ambient membership clause represents corner generation. The source’s separate minimality requirement is expressly outside the registered generation assertion. A failure of generation is enough to refute the original conjunction.",
+  "source_digest": "168d67ebc830e0161de8c1e365a923eb30108e5ff3d10222aeb6c2909e5b7d45",
+  "target_id": "proposition"
+}
