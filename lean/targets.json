@@ -24,6 +24,30 @@
           "value": "生成性决定了在各投影元大小均满足界限时，角代数的每个元素能否写成投影后边界算子的多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list encodes the paper’s scalar zero-strand case (0). The finite-order test is bypassed at q = ±1, and the projector recursion uses nonzero denominators through each admissible positive size.",
+        "correspondence": {
+          "conclusion": "Each ambient sandwich PTP is required to belong to the complex unital subalgebra generated in the ambient algebra by P and the projected operators indexed by the interior box boundaries.",
+          "correspondence": "Corner polynomials are ambient expressions with scalar multiples of P as constant terms. Conversely, compression by P converts the ambient scalar term into a scalar multiple of P and fixes every word in the listed generators of positive degree.",
+          "definitions": "Equations (1.6)–(1.8) present the ambient algebra, (1.13)–(1.15) define the complex parameter data and bound, and (1.23), (1.27)–(1.30), (1.35) and (1.38) specify the embedded projectors, corner and generators.",
+          "hypotheses": "The quantifiers range over nonzero complex q and a finite positive list with every size strictly below the barred order bound. The total size is the strand count.",
+          "reviewer": "site-review-tOxclxPWKF5a58pnnOfyL_nklOf5D7KdnNJEGU590uw",
+          "scope": "The target formalizes generation, a necessary part of the minimal-generation conclusion of Theorem 1.1(1). The cited counterexample to generation therefore also refutes Conjecture 1.2.",
+          "source_statement": "Conjecture 1.2 on p. 8 asks for item (1) of Theorem 1.1 on p. 7 under the individual-box bound. Equation (1.38) specifies the boundary generators."
+        },
+        "dependencies": "The paper supplies the identification of the diagram algebra with the abstract presentation and the projector identities. The frozen target uses Mathlib for free algebras, quotients, complex arithmetic, multiplicative orders and algebraic generation.",
+        "domains": "The domains are complex parameters and scalars, finite ordered lists of positive natural sizes with an empty-list case, extended natural bounds, and elements of the unital presented complex Temperley–Lieb algebra.",
+        "evidence": {
+          "audit_sha256": "0566235dc42befaf0558c88bf6505da7f570306932028401c4647181ab7613c0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "df54be9d58a49688884454da11f998c5177f115024474936fe0d35b01a7413c6"
+        },
+        "nonvacuity": "The premises admit generic parameters and finite lists. At q = exp(πi/6) the bound is six, so the three boxes of size two satisfy the strict individual inequalities even though their total is six.",
+        "preparer": "site-publication-d5b8e8938122ae9f967e39a05084514bc80b8256",
+        "reviewer": "site-review-tOxclxPWKF5a58pnnOfyL_nklOf5D7KdnNJEGU590uw",
+        "source_sha256": "168d67ebc830e0161de8c1e365a923eb30108e5ff3d10222aeb6c2909e5b7d45",
+        "target_digest": "a48150de9482d1e6f25fa6944da1d877f23c6f9653127665c6b2f45edcb2e0e6"
+      },
       "source": {
         "authors": [
           "Steven M. Flores",
@@ -35,7 +59,7 @@
         "revision": "d5b8e8938122ae9f967e39a05084514bc80b8256",
         "sha256": "168d67ebc830e0161de8c1e365a923eb30108e5ff3d10222aeb6c2909e5b7d45"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a48150de9482d1e6f25fa6944da1d877f23c6f9653127665c6b2f45edcb2e0e6"
     }
   }
